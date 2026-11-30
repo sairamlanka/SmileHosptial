@@ -48,17 +48,17 @@
           ${d.experience ? `<span class="doc__exp"><b>${esc(d.experience)}+</b> yrs exp.</span>` : ""}
         </div>
         <div class="doc__body">
-          <span class="doc__dept">${esc(d.department)}</span>
+          ${d.department ? `<span class="doc__dept">${esc(d.department)}</span>` : ""}
           <h3>${esc(d.name)}</h3>
-          <p class="doc__role">${esc(d.designation)}</p>
-          <p class="doc__qual">${esc(d.qualifications)}</p>
+          ${d.designation ? `<p class="doc__role">${esc(d.designation)}</p>` : ""}
+          ${d.qualifications ? `<p class="doc__qual">${esc(d.qualifications)}</p>` : ""}
           <span class="dept__more">View profile <b>→</b></span>
         </div>
       </article>`
       )
       .join("");
 
-    const depts = ["All", ...new Set(doctors.map((d) => d.department))];
+    const depts = ["All", ...new Set(doctors.map((d) => d.department).filter(Boolean))];
     docFilter.innerHTML = depts
       .map((d, i) => `<button type="button" role="tab" aria-selected="${i === 0}" class="doc-filter__btn${i === 0 ? " is-active" : ""}" data-filter="${esc(d)}">${esc(d === "Gynecology & Obstetrics" ? "Gynecology" : d)}</button>`)
       .join("");
@@ -370,9 +370,11 @@
     if (!d) return;
     currentDoc = d;
     $("docModalPhoto").innerHTML = photoHTML(d, "docp__img");
-    $("docModalDept").textContent = d.department;
+    $("docModalDept").textContent = d.department || "";
+    $("docModalDept").hidden = !d.department;
     $("docModalName").textContent = d.name;
     $("docModalRole").textContent = d.designation || "";
+    $("docModalRole").hidden = !d.designation;
     const fact = (id, val) => {
       $(id).textContent = val || "";
       $(id).parentElement.hidden = !val;

@@ -41,6 +41,18 @@ window.SMILE_DOCTORS = [
       "Dr. Avinash is an Orthopaedic Surgeon at Smile Multi Speciality Hospital, caring for patients with bone, joint and spine problems, from fractures and injuries to long-term joint pain.",
     expertise: [],
   },
+  {
+    name: "Dr. Venkat",
+    department: "",
+    designation: "",
+    qualifications: "",
+    experience: null,
+    photo: "assets/doctors/dr-venkat.jpg",
+    languages: [],
+    opd: "",
+    about: "Dr. Venkat is part of the specialist team at Smile Multi Speciality Hospital.",
+    expertise: [],
+  },
 ];
 
 /* Template for a new doctor (copy inside the list above):
