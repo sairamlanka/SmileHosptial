@@ -455,3 +455,128 @@
   });
   form.addEventListener("input", (e) => e.target.closest(".field")?.classList.remove("is-invalid"));
 })();
+
+/* ---------------- Insurance coverflow carousel ---------------- */
+(() => {
+  const list = window.SMILE_INSURERS || [];
+  const root = document.getElementById("insCarousel");
+  const stage = document.getElementById("insStage");
+  const dotsEl = document.getElementById("insDots");
+  const live = document.getElementById("insLive");
+  if (!root || !stage || !list.length) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const n = list.length;
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  stage.innerHTML = list.map((it, i) => `
+    <article class="inscard" data-i="${i}" style="--c:${esc(it.color || "#387df0")}" aria-label="${esc(it.name)}">
+      <div class="inscard__logo">
+        ${it.logo
+          ? `<img src="${esc(it.logo)}" alt="${esc(it.name)} logo" loading="lazy" draggable="false" />`
+          : `<span class="inscard__mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="currentColor"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="inscard__word">${esc(it.short)}</span>`}
+      </div>
+      <div class="inscard__body">
+        <span class="inscard__type">${esc(it.type)}</span>
+        <h4>${esc(it.short)}</h4>
+        <p>${esc(it.name)}</p>
+      </div>
+    </article>`).join("");
+  dotsEl.innerHTML = list.map((it, i) => `<button type="button" aria-label="Show ${esc(it.short)}" data-i="${i}"></button>`).join("");
+
+  const cards = [...stage.children];
+  const dots = [...dotsEl.children];
+  let pos = 0;          // fractional position (active index, can be mid-drag)
+  let timer = null;
+
+  const wrap = (d) => { d = ((d % n) + n) % n; return d > n / 2 ? d - n : d; };
+  const metrics = () => {
+    const w = root.clientWidth;
+    const mobile = w < 640;
+    const cardW = cards[0].offsetWidth;
+    return { mobile, gap: mobile ? cardW * 0.68 : Math.min(cardW * 0.82, w / 5.4), range: mobile ? 1 : 2 };
+  };
+
+  const render = () => {
+    const { gap, range } = metrics();
+    const active = ((Math.round(pos) % n) + n) % n;
+    cards.forEach((c, i) => {
+      const d = wrap(i - pos);
+      const a = Math.abs(d);
+      const scale = Math.max(0.56, 1 - a * 0.22);
+      const op = a > range + 0.5 ? 0 : a < 0.5 ? 1 : Math.max(0.22, 0.95 - a * 0.38);
+      c.style.transform = `translate(-50%, -50%) translateX(${d * gap}px) scale(${scale}) rotateY(${Math.max(-1, Math.min(1, d)) * -10}deg)`;
+      c.style.opacity = op;
+      c.style.zIndex = String(100 - Math.round(a * 10));
+      c.style.filter = a < 0.5 ? "none" : `grayscale(${Math.min(1, a)}) blur(${Math.min(2, a * 0.6)}px)`;
+      c.classList.toggle("is-active", i === active);
+      c.setAttribute("aria-hidden", i === active ? "false" : "true");
+      c.style.pointerEvents = a > range + 0.5 ? "none" : "auto";
+    });
+    dots.forEach((d, i) => d.classList.toggle("is-on", i === active));
+  };
+
+  const go = (target, animate = true) => {
+    stage.classList.toggle("is-snapping", animate);
+    pos = target;
+    render();
+    const it = list[((Math.round(pos) % n) + n) % n];
+    live.textContent = `${it.name}`;
+  };
+  const step = (k) => go(Math.round(pos) + k);
+
+  const play = () => { if (reduce) return; stop(); timer = setInterval(() => step(1), 3200); };
+  const stop = () => { clearInterval(timer); timer = null; };
+
+  document.getElementById("insPrev").addEventListener("click", () => { step(-1); play(); });
+  document.getElementById("insNext").addEventListener("click", () => { step(1); play(); });
+  dotsEl.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const cur = ((Math.round(pos) % n) + n) % n;
+    go(Math.round(pos) + wrap(+b.dataset.i - cur)); play();
+  });
+
+  // Drag / swipe (touch and mouse)
+  let startX = 0, startPos = 0, dragging = false, moved = 0, lockY = false, startY = 0;
+  stage.addEventListener("pointerdown", (e) => {
+    dragging = true; moved = 0; lockY = false;
+    startX = e.clientX; startY = e.clientY; startPos = pos;
+    stage.classList.remove("is-snapping"); stop();
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - startX, dy = e.clientY - startY;
+    if (!moved && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) { lockY = true; }
+    if (lockY) return;
+    moved = Math.max(moved, Math.abs(dx));
+    pos = startPos - dx / metrics().gap;
+    render();
+  });
+  const end = () => {
+    if (!dragging) return;
+    dragging = false;
+    const delta = pos - startPos;
+    // flick: a short swipe still moves one card
+    const target = Math.abs(delta) > 0.15 && Math.abs(delta) < 0.5 ? startPos + Math.sign(delta) : Math.round(pos);
+    go(Math.round(target)); play();
+  };
+  window.addEventListener("pointerup", end);
+  window.addEventListener("pointercancel", end);
+  stage.addEventListener("click", (e) => {
+    if (moved > 6) return;
+    const c = e.target.closest(".inscard"); if (!c) return;
+    const cur = ((Math.round(pos) % n) + n) % n;
+    const d = wrap(+c.dataset.i - cur);
+    if (d) { go(Math.round(pos) + d); play(); }
+  });
+  root.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { step(1); play(); }
+    if (e.key === "ArrowLeft") { step(-1); play(); }
+  });
+  root.addEventListener("mouseenter", stop);
+  root.addEventListener("mouseleave", play);
+  window.addEventListener("resize", () => go(pos, false));
+
+  // Only autoplay while visible
+  new IntersectionObserver(([en]) => (en.isIntersecting ? play() : stop()), { threshold: 0.3 }).observe(root);
+  go(0, false);
+})();

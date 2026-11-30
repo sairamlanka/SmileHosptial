@@ -818,25 +818,70 @@ body.is-ready .wa-float { opacity: 1; pointer-events: auto; }
 .scheme p { position: relative; margin: 0; color: var(--muted); max-width: 440px; }
 
 .ins-title { margin: 0 0 22px; font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
-.ins-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
-.ins {
-  display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 18px;
-  border: 1px solid var(--line); background: rgba(255,255,255,0.02);
-  transition: border-color 0.3s, background 0.3s, transform 0.4s var(--ease);
-}
-.ins:hover { border-color: rgba(56,125,240,0.45); background: rgba(56,125,240,0.06); transform: translateY(-3px); }
-.ins__ico { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: var(--brand-2); background: rgba(56,125,240,0.12); }
-.ins__ico svg { width: 20px; height: 20px; }
-.ins__name { font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; }
 .ins-note { margin: 26px 0 0; color: var(--muted); font-size: 0.95rem; }
 .ins-note a { color: var(--brand-2); font-weight: 600; }
 
 @media (max-width: 760px) { .schemes { grid-template-columns: 1fr; gap: 14px; margin-bottom: 44px; } }
 @media (max-width: 600px) {
   .scheme { padding: 24px 22px; border-radius: 20px; }
-  .ins-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .ins { padding: 14px; gap: 10px; border-radius: 14px; }
-  .ins__ico { width: 32px; height: 32px; border-radius: 10px; }
-  .ins__ico svg { width: 17px; height: 17px; }
-  .ins__name { font-size: 0.92rem; }
+}
+
+/* Insurance coverflow carousel */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.insc { position: relative; }
+.insc__stage {
+  position: relative; height: 330px; overflow: hidden; perspective: 1200px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.insc__stage:active { cursor: grabbing; }
+.inscard {
+  position: absolute; left: 50%; top: 50%; width: 230px; border-radius: 22px; overflow: hidden;
+  background: linear-gradient(180deg, var(--ink-3), var(--ink-2)); border: 1px solid var(--line-2);
+  box-shadow: 0 30px 60px -30px rgba(0,0,0,0.9);
+  transition: box-shadow 0.5s var(--ease), border-color 0.5s var(--ease);
+  will-change: transform, opacity;
+}
+.insc__stage.is-snapping .inscard { transition: transform 0.7s var(--ease), opacity 0.7s var(--ease), filter 0.7s var(--ease), box-shadow 0.5s var(--ease), border-color 0.5s var(--ease); }
+.inscard.is-active { border-color: color-mix(in srgb, var(--c) 70%, #fff 0%); box-shadow: 0 34px 70px -28px color-mix(in srgb, var(--c) 70%, transparent), 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent); }
+.inscard__logo {
+  position: relative; height: 140px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 18px;
+  background: #fff; overflow: hidden;
+}
+.inscard__logo::after {
+  content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.75) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+.inscard.is-active .inscard__logo::after { animation: insShine 1.4s var(--ease) 0.25s; }
+@keyframes insShine { to { transform: translateX(120%); } }
+.inscard__logo img { max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; }
+.inscard__logo { flex-direction: column; }
+.inscard__mark { flex: none; width: 40px; height: 40px; color: var(--c); filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--c) 45%, transparent)); }
+.inscard__mark svg { width: 100%; height: 100%; }
+.inscard__word { color: var(--c); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.03em; line-height: 1.1; text-align: center; }
+.inscard__body { padding: 16px 18px 20px; }
+.inscard__type {
+  display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: #fff; background: color-mix(in srgb, var(--c) 45%, transparent); border: 1px solid color-mix(in srgb, var(--c) 70%, transparent);
+}
+.inscard__body h4 { margin: 10px 0 4px; font-size: 1.12rem; letter-spacing: -0.01em; }
+.inscard__body p { margin: 0; color: var(--muted); font-size: 0.86rem; line-height: 1.4; }
+.insc__ctrl { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 8px; }
+.insc__btn {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-2);
+  background: rgba(255,255,255,0.03); color: #fff; cursor: pointer; transition: background 0.3s, border-color 0.3s, transform 0.3s var(--ease);
+}
+.insc__btn:hover { background: rgba(56,125,240,0.18); border-color: rgba(56,125,240,0.6); transform: scale(1.06); }
+.insc__btn svg { width: 18px; height: 18px; }
+.insc__dots { display: flex; gap: 7px; }
+.insc__dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 99px; background: rgba(255,255,255,0.22); cursor: pointer; transition: width 0.4s var(--ease), background 0.4s; }
+.insc__dots button.is-on { width: 22px; background: var(--brand); }
+@media (max-width: 640px) {
+  .insc__stage { height: 290px; margin: 0 -20px; -webkit-mask-image: none; mask-image: none; }
+  .inscard { width: 200px; border-radius: 20px; }
+  .inscard__logo { height: 120px; }
+  .inscard__body { padding: 14px 16px 18px; }
+  .inscard__body h4 { font-size: 1.02rem; }
+  .inscard__body p { font-size: 0.8rem; }
+  .insc__btn { width: 38px; height: 38px; }
 }
