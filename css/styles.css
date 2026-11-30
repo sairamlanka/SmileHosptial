@@ -814,6 +814,14 @@ body.is-ready .wa-float { opacity: 1; pointer-events: auto; }
   display: inline-block; padding: 6px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
   letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: rgba(56,125,240,0.35); border: 1px solid rgba(91,155,255,0.5);
 }
+.scheme { padding-right: 150px; }
+.scheme__logo {
+  position: absolute; z-index: 1; right: 28px; top: 50%; transform: translateY(-50%); width: 104px; height: 104px; border-radius: 24px;
+  display: grid; place-items: center; padding: 10px; background: #fff; box-shadow: 0 18px 40px -18px rgba(0,0,0,0.8);
+  transition: transform 0.6s var(--ease);
+}
+.scheme:hover .scheme__logo { transform: translateY(-50%) rotate(-4deg) scale(1.05); }
+.scheme__logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .scheme h3 { margin: 18px 0 8px; font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.03em; }
 .scheme p { position: relative; margin: 0; color: var(--muted); max-width: 440px; }
 
@@ -823,7 +831,8 @@ body.is-ready .wa-float { opacity: 1; pointer-events: auto; }
 
 @media (max-width: 760px) { .schemes { grid-template-columns: 1fr; gap: 14px; margin-bottom: 44px; } }
 @media (max-width: 600px) {
-  .scheme { padding: 24px 22px; border-radius: 20px; }
+  .scheme { padding: 24px 110px 24px 22px; border-radius: 20px; }
+  .scheme__logo { right: 18px; width: 76px; height: 76px; border-radius: 18px; padding: 7px; }
 }
 
 /* Insurance coverflow carousel */
@@ -854,7 +863,7 @@ body.is-ready .wa-float { opacity: 1; pointer-events: auto; }
 }
 .inscard.is-active .inscard__logo::after { animation: insShine 1.4s var(--ease) 0.25s; }
 @keyframes insShine { to { transform: translateX(120%); } }
-.inscard__logo img { max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; }
+.inscard__logo img { max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; border-radius: 8px; }
 .inscard__logo { flex-direction: column; }
 .inscard__mark { flex: none; width: 40px; height: 40px; color: var(--c); filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--c) 45%, transparent)); }
 .inscard__mark svg { width: 100%; height: 100%; }
