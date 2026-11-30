@@ -43,14 +43,28 @@ window.SMILE_DOCTORS = [
   },
   {
     name: "Dr. Venkat",
-    department: "",
-    designation: "",
+    department: "General Medicine",
+    designation: "General Physician & Diabetologist",
     qualifications: "",
     experience: null,
     photo: "assets/doctors/dr-venkat.jpg",
     languages: [],
     opd: "",
-    about: "Dr. Venkat is part of the specialist team at Smile Multi Speciality Hospital.",
+    about:
+      "Dr. Venkat is a General Physician and Diabetologist at Smile Multi Speciality Hospital, caring for adults with fevers, infections, blood pressure, thyroid and other everyday health problems, with special focus on diabetes care.",
+    expertise: ["Diabetes care"],
+  },
+  {
+    name: "Dr. Sandeep",
+    department: "General Surgery",
+    designation: "General Surgeon",
+    qualifications: "",
+    experience: null,
+    photo: "assets/doctors/dr-sandeep.jpg",
+    languages: [],
+    opd: "",
+    about:
+      "Dr. Sandeep is a General Surgeon at Smile Multi Speciality Hospital, treating conditions such as hernia, appendicitis, gallbladder stones and other problems that need surgical care.",
     expertise: [],
   },
 ];
