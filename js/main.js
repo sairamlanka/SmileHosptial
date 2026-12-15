@@ -156,6 +156,18 @@
   );
   document.querySelectorAll(".reveal, .journey").forEach((el) => io.observe(el));
 
+  // Hospital photo plays its entrance only once it is on screen (below the fold on phones).
+  const heroVisual = document.querySelector(".hero__visual");
+  if (heroVisual) {
+    const photoIO = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("is-in"); photoIO.unobserve(e.target); }
+      }),
+      { threshold: 0.3 }
+    );
+    photoIO.observe(heroVisual);
+  }
+
   /* ---------- Counters ---------- */
   const countIO = new IntersectionObserver(
     (entries) => {
@@ -183,7 +195,7 @@
   /* ---------- Tilt + spotlight ---------- */
   if (finePointer && !reduceMotion) {
     document.querySelectorAll(".tilt").forEach((el) => {
-      const max = el.classList.contains("hero__card") ? 10 : 7;
+      const max = el.classList.contains("hero__photo") ? 6 : 7;
       el.addEventListener("pointermove", (e) => {
         const r = el.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width;

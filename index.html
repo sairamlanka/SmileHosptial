@@ -85,26 +85,29 @@
           </div>
         </div>
 
-        <div class="hero__visual reveal" data-delay="2">
-          <div class="hero__card tilt">
-            <div class="hero__card-glow"></div>
-            <img src="assets/logo-white.png" alt="" class="hero__card-logo" />
-            <div class="ecg" aria-hidden="true">
-              <svg viewBox="0 0 400 80" preserveAspectRatio="none">
-                <path class="ecg__line" d="M0 40 H120 L135 40 L145 15 L158 68 L170 8 L182 52 L192 40 H260 L272 40 L280 28 L290 40 H400" />
-              </svg>
+        <div class="hero__visual">
+          <figure class="hero__photo tilt">
+            <div class="hero__photo-media">
+              <picture>
+                <source type="image/webp" srcset="assets/hospital/hospital-640.webp 640w, assets/hospital/hospital-940.webp 940w" sizes="(max-width: 1080px) 520px, 42vw" />
+                <img src="assets/hospital/hospital-940.jpg" srcset="assets/hospital/hospital-640.jpg 640w, assets/hospital/hospital-940.jpg 940w" sizes="(max-width: 1080px) 520px, 42vw"
+                  width="940" height="1189" alt="Smile Multi Speciality Hospital building, seen from the road" fetchpriority="high" decoding="async" />
+              </picture>
             </div>
-            <div class="hero__card-row">
-              <div>
-                <span class="label">Departments</span>
-                <strong>4 Specialities</strong>
+            <div class="hero__photo-shade" aria-hidden="true"></div>
+            <figcaption class="hero__photo-info">
+              <div class="hero__card-row">
+                <div>
+                  <span class="label">Departments</span>
+                  <strong>4 Specialities</strong>
+                </div>
+                <div>
+                  <span class="label">Emergency</span>
+                  <strong>Round the clock</strong>
+                </div>
               </div>
-              <div>
-                <span class="label">Emergency</span>
-                <strong>Round the clock</strong>
-              </div>
-            </div>
-          </div>
+            </figcaption>
+          </figure>
           <div class="float-chip float-chip--a"><span class="chip-ico">🦴</span> Orthopedics</div>
           <div class="float-chip float-chip--b"><span class="chip-ico">🩺</span> General Medicine</div>
           <div class="float-chip float-chip--c"><span class="chip-ico">🤰</span> Gynecology</div>
