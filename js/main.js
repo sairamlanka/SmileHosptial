@@ -156,16 +156,16 @@
   );
   document.querySelectorAll(".reveal, .journey").forEach((el) => io.observe(el));
 
-  // Hospital photo plays its entrance only once it is on screen (below the fold on phones).
-  const heroVisual = document.querySelector(".hero__visual");
-  if (heroVisual) {
-    const photoIO = new IntersectionObserver(
-      (entries) => entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add("is-in"); photoIO.unobserve(e.target); }
-      }),
-      { threshold: 0.3 }
-    );
-    photoIO.observe(heroVisual);
+  /* ---------- Hero background video ---------- */
+  const heroVideo = document.getElementById("heroVideo");
+  if (heroVideo && !reduceMotion) {
+    heroVideo.src = heroVideo.dataset.src;
+    heroVideo.muted = true;
+    const play = () => heroVideo.play().catch(() => {});
+    // Only play while the hero is on screen, to save battery and data.
+    new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? play() : heroVideo.pause()));
+    }).observe(heroVideo);
   }
 
   /* ---------- Counters ---------- */

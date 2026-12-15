@@ -57,9 +57,12 @@
   <main>
     <!-- ============ HERO ============ -->
     <section class="hero" id="home">
-      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
-      <div class="hero__orb hero__orb--1"></div>
-      <div class="hero__orb hero__orb--2"></div>
+      <div class="hero__media" aria-hidden="true">
+        <video class="hero__video" id="heroVideo" muted loop playsinline preload="metadata"
+          poster="assets/video/hospital-drone-poster.jpg"
+          data-src="assets/video/hospital-drone.mp4"></video>
+        <div class="hero__scrim"></div>
+      </div>
       <div class="container hero__inner">
         <div class="hero__copy">
           <p class="eyebrow reveal">Multi Speciality Care</p>
@@ -85,33 +88,6 @@
           </div>
         </div>
 
-        <div class="hero__visual">
-          <figure class="hero__photo tilt">
-            <div class="hero__photo-media">
-              <picture>
-                <source type="image/webp" srcset="assets/hospital/hospital-640.webp 640w, assets/hospital/hospital-940.webp 940w" sizes="(max-width: 1080px) 520px, 42vw" />
-                <img src="assets/hospital/hospital-940.jpg" srcset="assets/hospital/hospital-640.jpg 640w, assets/hospital/hospital-940.jpg 940w" sizes="(max-width: 1080px) 520px, 42vw"
-                  width="940" height="1189" alt="Smile Multi Speciality Hospital building, seen from the road" fetchpriority="high" decoding="async" />
-              </picture>
-            </div>
-            <div class="hero__photo-shade" aria-hidden="true"></div>
-            <figcaption class="hero__photo-info">
-              <div class="hero__card-row">
-                <div>
-                  <span class="label">Departments</span>
-                  <strong>4 Specialities</strong>
-                </div>
-                <div>
-                  <span class="label">Emergency</span>
-                  <strong>Round the clock</strong>
-                </div>
-              </div>
-            </figcaption>
-          </figure>
-          <div class="float-chip float-chip--a"><span class="chip-ico">🦴</span> Orthopedics</div>
-          <div class="float-chip float-chip--b"><span class="chip-ico">🩺</span> General Medicine</div>
-          <div class="float-chip float-chip--c"><span class="chip-ico">🤰</span> Gynecology</div>
-        </div>
       </div>
       <a href="#departments" class="scroll-cue" aria-label="Scroll to departments"><span></span></a>
     </section>
