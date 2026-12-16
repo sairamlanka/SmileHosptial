@@ -311,7 +311,9 @@
             <span><small>Prefer WhatsApp?</small>Book on WhatsApp</span>
           </a>
         </div>
-        <form class="appt__form reveal" data-delay="1" id="apptForm" novalidate>
+        <form class="appt__form reveal" data-delay="1" id="apptForm" name="appointment" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="appointment" />
+          <p class="appt__hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
           <div class="field">
             <input id="f-name" name="name" type="text" placeholder=" " required autocomplete="name" />
             <label for="f-name">Full name</label>
@@ -342,6 +344,12 @@
             <span class="btn__label">Request Appointment</span>
           </button>
           <p class="appt__note">We'll call you to confirm. For emergencies, please call directly.</p>
+          <div class="appt__done" id="apptDone" role="status" aria-live="polite" hidden>
+            <span class="appt__tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3 id="apptDoneTitle">Request received</h3>
+            <p>Our front desk will call you shortly to confirm your appointment time. For emergencies, please call us directly.</p>
+            <button type="button" class="btn btn--ghost btn--sm" id="apptAgain">Book another appointment</button>
+          </div>
         </form>
       </div>
     </section>

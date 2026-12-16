@@ -423,10 +423,13 @@
     if (e.key === "Escape" && !docModal.hidden) closeDoc();
   });
 
-  /* ---------- Appointment form (static: no backend yet) ---------- */
+  /* ---------- Appointment form (Netlify Forms) ---------- */
   const form = document.getElementById("apptForm");
   const dateInput = $("f-date");
   dateInput.min = new Date().toISOString().split("T")[0];
+  const done = $("apptDone");
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const submitLabel = submitBtn.querySelector(".btn__label");
 
   const toast = $("toast");
   const showToast = (msg) => {
@@ -436,8 +439,9 @@
     showToast.t = setTimeout(() => toast.classList.remove("is-show"), 4200);
   };
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (form.classList.contains("is-sending")) return;
     let ok = true;
     form.querySelectorAll("[required]").forEach((input) => {
       const field = input.closest(".field");
@@ -450,8 +454,31 @@
       return;
     }
     const name = $("f-name").value.trim().split(" ")[0];
-    showToast(`Thank you, ${name}! Our team will call you shortly to confirm.`);
-    form.reset();
+    form.classList.add("is-sending");
+    submitLabel.textContent = "Sending…";
+    try {
+      const res = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(form)).toString(),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      $("apptDoneTitle").textContent = `Thank you, ${name}!`;
+      done.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => form.classList.add("is-sent")));
+      $("apptAgain").focus({ preventScroll: true });
+      form.reset();
+    } catch (err) {
+      showToast("Sorry, we couldn't send your request. Please try again or book on WhatsApp.");
+    } finally {
+      form.classList.remove("is-sending");
+      submitLabel.textContent = "Request Appointment";
+    }
+  });
+  $("apptAgain").addEventListener("click", () => {
+    form.classList.remove("is-sent");
+    setTimeout(() => (done.hidden = true), 500);
+    $("f-name").focus({ preventScroll: true });
   });
   form.addEventListener("input", (e) => e.target.closest(".field")?.classList.remove("is-invalid"));
 })();
