@@ -156,6 +156,18 @@
   );
   document.querySelectorAll(".reveal, .journey").forEach((el) => io.observe(el));
 
+  /* ---------- Hero background video ---------- */
+  const heroVideo = document.getElementById("heroVideo");
+  if (heroVideo && !reduceMotion) {
+    heroVideo.src = heroVideo.dataset.src;
+    heroVideo.muted = true;
+    const play = () => heroVideo.play().catch(() => {});
+    // Only play while the hero is on screen, to save battery and data.
+    new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? play() : heroVideo.pause()));
+    }).observe(heroVideo);
+  }
+
   /* ---------- Counters ---------- */
   const countIO = new IntersectionObserver(
     (entries) => {
@@ -183,7 +195,7 @@
   /* ---------- Tilt + spotlight ---------- */
   if (finePointer && !reduceMotion) {
     document.querySelectorAll(".tilt").forEach((el) => {
-      const max = el.classList.contains("hero__card") ? 10 : 7;
+      const max = el.classList.contains("hero__photo") ? 6 : 7;
       el.addEventListener("pointermove", (e) => {
         const r = el.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width;

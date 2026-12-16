@@ -57,9 +57,12 @@
   <main>
     <!-- ============ HERO ============ -->
     <section class="hero" id="home">
-      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
-      <div class="hero__orb hero__orb--1"></div>
-      <div class="hero__orb hero__orb--2"></div>
+      <div class="hero__media" aria-hidden="true">
+        <video class="hero__video" id="heroVideo" muted loop playsinline preload="metadata"
+          poster="assets/video/hospital-drone-poster.jpg"
+          data-src="assets/video/hospital-drone.mp4"></video>
+        <div class="hero__scrim"></div>
+      </div>
       <div class="container hero__inner">
         <div class="hero__copy">
           <p class="eyebrow reveal">Multi Speciality Care</p>
@@ -85,30 +88,6 @@
           </div>
         </div>
 
-        <div class="hero__visual reveal" data-delay="2">
-          <div class="hero__card tilt">
-            <div class="hero__card-glow"></div>
-            <img src="assets/logo-white.png" alt="" class="hero__card-logo" />
-            <div class="ecg" aria-hidden="true">
-              <svg viewBox="0 0 400 80" preserveAspectRatio="none">
-                <path class="ecg__line" d="M0 40 H120 L135 40 L145 15 L158 68 L170 8 L182 52 L192 40 H260 L272 40 L280 28 L290 40 H400" />
-              </svg>
-            </div>
-            <div class="hero__card-row">
-              <div>
-                <span class="label">Departments</span>
-                <strong>4 Specialities</strong>
-              </div>
-              <div>
-                <span class="label">Emergency</span>
-                <strong>Round the clock</strong>
-              </div>
-            </div>
-          </div>
-          <div class="float-chip float-chip--a"><span class="chip-ico">🦴</span> Orthopedics</div>
-          <div class="float-chip float-chip--b"><span class="chip-ico">🩺</span> General Medicine</div>
-          <div class="float-chip float-chip--c"><span class="chip-ico">🤰</span> Gynecology</div>
-        </div>
       </div>
       <a href="#departments" class="scroll-cue" aria-label="Scroll to departments"><span></span></a>
     </section>
